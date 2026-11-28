@@ -37,7 +37,7 @@
     const [first, ...rest] = P.name.split(' ');
     $('[data-field="first"]').textContent = first;
     $('[data-field="last"]').textContent = rest.join(' ');
-    $('[data-field="role"]').textContent = t(P.role);
+    $('[data-field="role"]').innerHTML = `${esc(t(P.role))} <span>${esc(t(P.employer.at))} <a class="employer" href="${esc(P.employer.url)}" target="_blank" rel="noopener">${esc(P.employer.name)}</a></span>`;
     $('[data-field="tagline"]').textContent = t(P.tagline);
     $('#cv').href = P.cv[lang];
     $('#toTop').setAttribute('aria-label', ui('top'));

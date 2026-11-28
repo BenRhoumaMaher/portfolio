@@ -1245,6 +1245,14 @@ window.PORTFOLIO = {
     "en": "Software Engineer",
     "fr": "Ingénieur en Génie Informatique"
   },
+  "employer": {
+    "name": "AtlargeInc",
+    "url": "https://atlargeinc.com",
+    "at": {
+      "en": "at",
+      "fr": "chez"
+    }
+  },
   "cv": {
     "en": "CV_Maher_Ben_Rhouma.pdf",
     "fr": "CV_Ben_Rhouma_Maher.pdf"
