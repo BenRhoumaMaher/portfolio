@@ -1384,10 +1384,6 @@ window.PORTFOLIO = {
       "en": "full-time",
       "fr": "à temps plein"
     },
-    "internships": {
-      "en": "of internships",
-      "fr": "de stages"
-    },
     "study": {
       "en": "Case study",
       "fr": "Étude de cas"

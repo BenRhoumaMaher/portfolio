@@ -15,7 +15,7 @@ window.Experience = (function () {
   const total = (jobs, type) => jobs.filter((j) => j.type === type).reduce((n, j) => n + months(j.from, j.to), 0);
 
   function summary(P, lang) {
-    return `${format(total(P.experience, 'job'), lang)} ${P.ui.fullTime[lang]} · ${format(total(P.experience, 'intern'), lang)} ${P.ui.internships[lang]}`;
+    return `${format(total(P.experience, 'job'), lang)} ${P.ui.fullTime[lang]}`;
   }
 
   // Newest first. Full-time work is a branch off main; internships and diplomas are commits on main.
