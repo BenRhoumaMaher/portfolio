@@ -230,6 +230,80 @@ footer{text-align:center;padding:30px 16px 40px;border-top:1px solid var(--line)
   .section{padding-block:60px}
   .arrow{width:40px;height:40px}
 }
+/* Chapters: a kicker above each chapter title and a rail that follows the reader. */
+.kicker{text-align:center;margin-bottom:10px;font:600 12px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:#7fa8ff}
+.kicker b{color:var(--text)}
+.chapters{position:fixed;left:22px;top:50%;z-index:14;display:flex;flex-direction:column;align-items:center;gap:18px;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .4s}
+.chapters.show{opacity:1;pointer-events:auto}
+.ch-track{position:relative;padding:2px 0}
+.ch-track::before,.ch-fill{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;translate:-50% 0}
+.ch-track::before{background:var(--line)}
+.ch-fill{background:linear-gradient(var(--a),var(--b));transform-origin:top;transform:scaleY(var(--p,0))}
+.chapters ol{position:relative;list-style:none;display:flex;flex-direction:column;gap:30px}
+.chapters a{display:block;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:.3s}
+.chapters a.done{border-color:var(--a)}
+.chapters a.on{background:var(--grad);border-color:transparent;box-shadow:0 0 0 5px rgba(139,92,246,.2);transform:scale(1.25)}
+.chapters a:hover{border-color:var(--b)}
+.ch-now{writing-mode:vertical-rl;rotate:180deg;font:600 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+@media (max-width:1320px){
+  /* No room beside the content: the rail becomes a thin progress bar at the top. */
+  .chapters{left:0;right:0;top:0;transform:none;height:3px;z-index:21}
+  .ch-track{position:absolute;inset:0;padding:0}
+  .ch-track::before{display:none}
+  .ch-fill{left:0;right:0;width:auto;height:3px;translate:none;background:var(--grad);transform-origin:left;transform:scaleX(var(--p,0))}
+  .chapters ol,.ch-now{display:none}
+}
+
+/* The journey: one pinned scene, the stops slide through it as the page scrolls. */
+.journey-section{max-width:none;padding-bottom:0}
+.story-hint{text-align:center;color:var(--muted);font-size:14px;margin:-34px 0 0}
+.story{position:relative;height:calc(var(--n,7) * 70svh + 100svh)}
+.story-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:22px;overflow:hidden;padding-top:50px}
+.story-years{position:absolute;inset:0;display:grid;place-items:start center;padding-top:max(60px,9svh);pointer-events:none}
+.story-years span{grid-area:1/1;font-size:clamp(120px,26vw,360px);font-weight:800;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.09);opacity:0;transform:translateY(60px) scale(.96);transition:opacity .6s,transform .6s}
+.story-years span.on{opacity:1;transform:none}
+.story-stops{position:relative;height:min(470px,62svh)}
+.stop{position:absolute;left:50%;top:50%;width:min(640px,92vw);max-height:100%;overflow:hidden;translate:-50% -50%;transform:translateY(calc(var(--d,0) * 160px)) scale(calc(1 - var(--a,0) * .1));opacity:calc(1 - var(--a,0) * 1.7);filter:blur(calc(var(--a,0) * 8px));pointer-events:none;background:rgba(13,20,36,.72)}
+.stop.on{pointer-events:auto;box-shadow:0 30px 80px -40px rgba(59,130,246,.6)}
+.stop-kind{display:inline-block;margin-bottom:12px;font:600 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;padding:3px 10px;border-radius:6px;border:1px solid #7fa8ff;color:#b9ccff}
+.stop.job .stop-kind{border-color:var(--b);color:#d4c6ff}
+.stop.diploma .stop-kind{border-color:#e0b341;color:#f4d27a}
+.stop h3{font-size:clamp(22px,3vw,32px);line-height:1.15;letter-spacing:-.02em}
+.stop-place{margin-top:6px;color:var(--muted);font-size:14px}
+.stop-line{margin-top:14px;color:#cdd5e3}
+.stop .tools{margin-top:14px}
+.stop-project{display:flex;align-items:center;gap:14px;width:100%;margin-top:16px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--glass);text-align:left;transition:border-color .2s,transform .2s}
+.stop-project:hover{border-color:var(--b);transform:translateY(-2px)}
+.stop-project img{width:96px;height:60px;flex:none;object-fit:cover;object-position:top;border-radius:8px;background:#fff}
+.stop-project span{font-weight:600;font-size:15px;min-width:0;overflow-wrap:anywhere}
+.stop-project small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.story-track{position:relative;width:min(780px,84vw);margin:0 auto}
+.story-track::before,.story-fill{content:"";position:absolute;left:0;right:0;top:7px;height:2px}
+.story-track::before{background:var(--line)}
+.story-fill{background:var(--grad);transform-origin:left;transform:scaleX(var(--f,0))}
+.story-track ol{position:relative;list-style:none;display:flex;justify-content:space-between}
+.story-track button{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 11px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);transition:color .3s}
+.story-track button::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:.3s}
+.story-track button.done::before{border-color:var(--a)}
+.story-track button.on{color:var(--text)}
+.story-track button.on::before{background:var(--grad);border-color:transparent;box-shadow:0 0 0 6px rgba(59,130,246,.2)}
+.story.flat{height:auto;margin-top:40px}
+.story.flat .story-pin{position:static;height:auto;overflow:visible;padding:0}
+.story.flat .story-years,.story.flat .story-track,.journey-section:has(.flat) .story-hint{display:none}
+.story.flat .story-stops{height:auto;display:flex;flex-direction:column;gap:16px}
+.story.flat .stop{position:static;translate:none;transform:none;opacity:1;filter:none;pointer-events:auto;width:auto;max-width:760px;max-height:none;margin:0 auto}
+@media (max-width:600px){
+  .story-stops{height:min(560px,68svh)}
+  .stop{padding:20px}
+  .story-track button span{opacity:0}
+  .story-track button.on span{opacity:1}
+}
+.log-section{padding-top:30px}
+.log summary{display:block;width:fit-content;margin:0 auto;padding:9px 20px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:14px;cursor:pointer;list-style:none;transition:.2s}
+.log summary::-webkit-details-marker{display:none}
+.log summary:hover,.log[open] summary{color:var(--text);border-color:var(--b)}
+.log[open] summary{margin-bottom:40px}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}

@@ -48,19 +48,31 @@
 </header>
 
 <main>
-  <section id="about" class="section about">
+  <section id="about" class="section about" data-ch="1">
+    <p class="kicker" data-kicker="1"></p>
     <h2 class="title" id="aboutTitle"></h2>
     <div class="glass reveal" id="aboutText"></div>
   </section>
 
-  <section id="experience" class="section">
-    <h2 class="title" data-ui="experience"></h2>
-    <p class="prompt" aria-hidden="true">$ git log --graph --career</p>
-    <div class="timeline"><div class="line"><i id="lineFill"></i></div><ol id="jobs"></ol></div>
+  <section id="journey" class="section journey-section" data-ch="2">
+    <p class="kicker" data-kicker="2"></p>
+    <h2 class="title" data-ui="journeyTitle"></h2>
+    <p class="story-hint" data-ui="storyHint"></p>
+    <div class="story" id="story"></div>
   </section>
 
-  <section id="projects" class="section stage-section">
+  <section id="experience" class="section log-section" data-ch="2">
+    <details class="log">
+      <summary data-ui="fullLog"></summary>
+      <h2 class="title" data-ui="experience"></h2>
+      <p class="prompt" aria-hidden="true">$ git log --graph --career</p>
+      <div class="timeline"><div class="line"><i id="lineFill"></i></div><ol id="jobs"></ol></div>
+    </details>
+  </section>
+
+  <section id="projects" class="section stage-section" data-ch="3">
     <div class="watermark" aria-hidden="true">WORK</div>
+    <p class="kicker" data-kicker="3"></p>
     <h2 class="title" data-ui="projects"></h2>
     <div class="rail" id="rail" tabindex="0" aria-roledescription="carousel"></div>
     <div class="info" id="info" aria-live="polite"></div>
@@ -68,13 +80,14 @@
     <div class="activity" id="activity" hidden></div>
   </section>
 
-  <section id="skills" class="section">
+  <section id="skills" class="section" data-ch="4">
+    <p class="kicker" data-kicker="4"></p>
     <h2 class="title" data-ui="skills"></h2>
     <div class="cloud" id="cloud"></div>
     <div class="dock" id="skillFilters"></div>
   </section>
 
-  <section id="education" class="section">
+  <section id="education" class="section" data-ch="4">
     <h2 class="title" data-ui="education"></h2>
     <div class="two">
       <article class="glass reveal"><h3 data-ui="eduTitle"></h3><div id="studies"></div></article>
@@ -82,7 +95,8 @@
     </div>
   </section>
 
-  <section id="contact" class="section contact">
+  <section id="contact" class="section contact" data-ch="5">
+    <p class="kicker" data-kicker="5"></p>
     <h2 class="title big" data-ui="contactTitle"></h2>
     <div class="contact-list" id="contactList"></div>
   </section>
@@ -94,6 +108,7 @@
 </footer>
 
 <button type="button" class="top" id="toTop">↑</button>
+<nav class="chapters" id="chapters" aria-label="Chapters"></nav>
 
 <dialog class="lightbox" id="lightbox">
   <div class="lb-head"><strong id="lbTitle"></strong><span id="lbCount"></span><button type="button" id="lbClose">✕</button></div>
@@ -129,6 +144,7 @@
 <script src="js/glitch.js"></script>
 <script src="js/experience.js"></script>
 <script src="js/study.js"></script>
+<script src="js/story.js"></script>
 <script src="js/palette.js"></script>
 <script src="js/github.js"></script>
 <script src="js/app.js"></script>
