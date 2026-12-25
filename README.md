@@ -12,6 +12,7 @@ Set `about.available` to `true` in `js/data.js` to show the "available for oppor
 - `js/glitch.js` the glitch transition of the gallery.
 - `js/experience.js` the experience duration line and the git graph, from `from`, `to` and `type` in the data.
 - `js/study.js` the case study dialog and the request journey (`study` of each project).
+- `js/story.js` the "journey" scroll story (one stop per job, internship and diploma) and the chapter rail. Chapter names are `ui.chapters` in the data; a job's `project` links its stop to that project's case study.
 - `js/palette.js` the Ctrl+K command palette.
 - `js/github.js` the latest repositories, read from the GitHub API in the visitor's browser.
 - `css/style.css` the design.

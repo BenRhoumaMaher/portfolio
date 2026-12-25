@@ -119,6 +119,7 @@ window.PORTFOLIO = {
         "Stripe"
       ],
       "type": "intern",
+      "project": "MS-Learning",
       "from": "2025-02",
       "to": "2025-06"
     },
@@ -153,6 +154,7 @@ window.PORTFOLIO = {
         "Stripe"
       ],
       "type": "intern",
+      "project": "E-Commerce",
       "from": "2024-07",
       "to": "2024-08"
     },
@@ -193,6 +195,156 @@ window.PORTFOLIO = {
     }
   ],
   "projects": [
+    {
+      "name": "Timetable Live",
+      "github": "https://github.com/BenRhoumaMaher/timetable-live",
+      "images": [
+        "assets/timetable/live-grid.webp",
+        "assets/timetable/two-screens.webp",
+        "assets/timetable/drag-hint.webp",
+        "assets/timetable/synced.webp",
+        "assets/timetable/pending.webp",
+        "assets/timetable/refused.webp",
+        "assets/timetable/room-busy.webp",
+        "assets/timetable/class-busy.webp",
+        "assets/timetable/undo.webp",
+        "assets/timetable/undo-refused.webp",
+        "assets/timetable/reconnecting.webp",
+        "assets/timetable/mobile.webp",
+        "assets/timetable/timetables.webp",
+        "assets/timetable/login.webp"
+      ],
+      "tags": [
+        "Symfony",
+        "Twig"
+      ],
+      "study": {
+        "summary": {
+          "en": "A live school timetable that several coordinators edit at the same time, with WebSockets. A teacher, a class or a room can never be booked twice in the same period.",
+          "fr": "Un emploi du temps scolaire en temps réel, modifié par plusieurs coordinateurs à la fois via WebSockets. Un enseignant, une classe ou une salle ne peut jamais être réservé deux fois sur la même période."
+        },
+        "features": {
+          "en": [
+            "Drag and drop that moves the card at once and rolls it back if the server refuses",
+            "Live presence, and a hint showing which card another user is holding",
+            "Refusals with a reason: stale data, or teacher, class or room already busy",
+            "Undo of your own moves, without overwriting someone else’s change",
+            "Reconnection with a fresh copy of the timetable",
+            "Two socket processes kept in step through Redis pub/sub",
+            "PHPUnit and Playwright tests"
+          ],
+          "fr": [
+            "Glisser-déposer immédiat, annulé si le serveur refuse",
+            "Présence en direct et indication de la carte tenue par un autre utilisateur",
+            "Refus motivés : données périmées, ou enseignant, classe ou salle déjà pris",
+            "Annulation de ses propres déplacements, sans écraser ceux des autres",
+            "Reconnexion avec une copie à jour de l’emploi du temps",
+            "Deux processus WebSocket synchronisés par Redis pub/sub",
+            "Tests PHPUnit et Playwright"
+          ]
+        },
+        "how": {
+          "en": "Symfony 7.4 serves the pages and an amphp WebSocket server handles the live part. A browser sends a command, never the whole timetable. One service checks it and saves it in a MySQL transaction with a row lock, version numbers and unique indexes, then the change is published to every screen.",
+          "fr": "Symfony 7.4 sert les pages et un serveur WebSocket amphp gère le temps réel. Le navigateur envoie une commande, jamais tout l’emploi du temps. Un seul service la vérifie et l’enregistre dans une transaction MySQL (verrou de ligne, numéros de version, index uniques), puis le changement est diffusé à tous les écrans."
+        },
+        "security": {
+          "en": [
+            "Sign-in protected by a CSRF token and limited to 5 attempts, to slow down password guessing",
+            "A Symfony voter: only the coordinators of a timetable can open it, and every command is checked again on the server",
+            "The WebSocket accepts a single Origin, which blocks another website from using your session (cross-site WebSocket hijacking)",
+            "The socket signs users in with an HMAC-SHA256 ticket that lives 30 seconds, is valid for one timetable and travels in the first message, never in the URL",
+            "A connection that does not identify itself within 5 seconds is closed",
+            "Limits on message size (4 KB), message rate (20 per second) and number of connections",
+            "Every field of a message is type-checked, and the timetable comes from the verified ticket, never from the message",
+            "User text is written to the page with textContent, so it cannot run as HTML"
+          ],
+          "fr": [
+            "Connexion protégée par un jeton CSRF et limitée à 5 essais, pour freiner la devinette de mot de passe",
+            "Un voter Symfony : seuls les coordinateurs d’un emploi du temps peuvent l’ouvrir, et chaque commande est revérifiée côté serveur",
+            "Le WebSocket n’accepte qu’une seule Origin, ce qui empêche un autre site d’utiliser votre session (cross-site WebSocket hijacking)",
+            "Le socket identifie l’utilisateur avec un ticket HMAC-SHA256 valable 30 secondes, pour un seul emploi du temps, envoyé dans le premier message et jamais dans l’URL",
+            "Une connexion qui ne s’identifie pas en 5 secondes est fermée",
+            "Limites sur la taille des messages (4 Ko), leur fréquence (20 par seconde) et le nombre de connexions",
+            "Le type de chaque champ d’un message est vérifié, et l’emploi du temps vient du ticket vérifié, jamais du message",
+            "Le texte des utilisateurs est écrit avec textContent, il ne peut pas s’exécuter comme du HTML"
+          ]
+        },
+        "scenarios": {
+          "en": [
+            "Two coordinators book the same teacher, class or room in the same period: a row lock makes the writes go one after the other, the second is refused with the reason, and unique indexes back this up in the database",
+            "Someone moves a card that another user has just changed: the version number no longer matches, the move is refused and the screen shows the current state",
+            "The same command arrives twice after a retry: its unique ID is recognised and it is applied once",
+            "The server refuses a move that was already shown on screen: the card goes back to where it was",
+            "Someone undoes a move after another user changed that lesson: the undo is refused, nobody’s work is overwritten",
+            "A broadcast gets lost: every 5 seconds the server sends the latest sequence number, and a screen that is behind asks for a fresh copy",
+            "The connection drops: the browser reconnects with increasing delays and reloads the timetable",
+            "A socket process dies: its users disappear from the online list",
+            "Redis is unreachable after a change was saved: the change stays saved and the error is logged"
+          ],
+          "fr": [
+            "Deux coordinateurs réservent le même enseignant, classe ou salle sur la même période : un verrou de ligne fait passer les écritures l’une après l’autre, la seconde est refusée avec la raison, et des index uniques le garantissent en base",
+            "Quelqu’un déplace une carte qu’un autre vient de modifier : le numéro de version ne correspond plus, le déplacement est refusé et l’écran affiche l’état actuel",
+            "La même commande arrive deux fois après un nouvel essai : son identifiant unique est reconnu et elle n’est appliquée qu’une fois",
+            "Le serveur refuse un déplacement déjà affiché à l’écran : la carte revient à sa place",
+            "Quelqu’un annule un déplacement alors qu’un autre a modifié le cours entre-temps : l’annulation est refusée, aucun travail n’est écrasé",
+            "Une diffusion se perd : toutes les 5 secondes le serveur envoie le dernier numéro de séquence, et un écran en retard demande une copie à jour",
+            "La connexion tombe : le navigateur se reconnecte avec des délais croissants et recharge l’emploi du temps",
+            "Un processus WebSocket s’arrête : ses utilisateurs disparaissent de la liste des présents",
+            "Redis est injoignable après un enregistrement : le changement reste enregistré et l’erreur est journalisée"
+          ]
+        },
+        "journey": {
+          "title": {
+            "en": "Moving a lesson",
+            "fr": "Déplacement d’un cours"
+          },
+          "steps": [
+            {
+              "node": "Browser",
+              "text": {
+                "en": "The card moves at once and a command with its own ID is sent over the WebSocket.",
+                "fr": "La carte bouge tout de suite et une commande avec son identifiant part par WebSocket."
+              }
+            },
+            {
+              "node": "Socket",
+              "text": {
+                "en": "The socket server, where the user signed in with a short-lived ticket, reads the command.",
+                "fr": "Le serveur WebSocket, où l’utilisateur s’est identifié avec un ticket de courte durée, lit la commande."
+              }
+            },
+            {
+              "node": "Service",
+              "text": {
+                "en": "TimetableCommandService locks the timetable and checks the version and the conflicts.",
+                "fr": "TimetableCommandService verrouille l’emploi du temps et vérifie la version et les conflits."
+              }
+            },
+            {
+              "node": "MySQL",
+              "text": {
+                "en": "The change and a numbered operation are saved in one transaction.",
+                "fr": "Le changement et une opération numérotée sont enregistrés dans une même transaction."
+              }
+            },
+            {
+              "node": "Redis",
+              "text": {
+                "en": "The operation is published to every socket process.",
+                "fr": "L’opération est publiée à tous les processus WebSocket."
+              }
+            },
+            {
+              "node": "Screens",
+              "text": {
+                "en": "Every connected page applies it, in order.",
+                "fr": "Chaque page connectée l’applique, dans l’ordre."
+              }
+            }
+          ]
+        }
+      }
+    },
     {
       "name": "MS-Learning",
       "github": "https://github.com/BenRhoumaMaher/ms-learning",
@@ -1185,7 +1337,11 @@ window.PORTFOLIO = {
         "PHP",
         "Symfony",
         "MySQL",
-        "Redis"
+        "Redis",
+        "WebSockets",
+        "Doctrine ORM",
+        "amphp (async PHP)",
+        "PHPUnit"
       ]
     },
     {
@@ -1266,14 +1422,22 @@ window.PORTFOLIO = {
     "instagram": "https://www.instagram.com/maher_ben_rhouma/"
   },
   "ui": {
+    "securityTitle": {
+      "en": "Security",
+      "fr": "Sécurité"
+    },
+    "scenariosTitle": {
+      "en": "Scenarios it protects against",
+      "fr": "Scénarios contre lesquels il protège"
+    },
     "nav": {
       "about": {
         "en": "About",
         "fr": "À propos"
       },
-      "experience": {
-        "en": "Experience",
-        "fr": "Expérience"
+      "journey": {
+        "en": "Journey",
+        "fr": "Parcours"
       },
       "projects": {
         "en": "Projects",
@@ -1435,6 +1599,45 @@ window.PORTFOLIO = {
     "copied": {
       "en": "Email copied",
       "fr": "E-mail copié"
+    },
+    "chapter": {
+      "en": "Chapter",
+      "fr": "Chapitre"
+    },
+    "chapters": [
+      { "id": "about", "label": { "en": "Who I am", "fr": "Qui je suis" } },
+      { "id": "journey", "label": { "en": "The journey", "fr": "Le parcours" } },
+      { "id": "projects", "label": { "en": "What I built", "fr": "Ce que j'ai construit" } },
+      { "id": "skills", "label": { "en": "Toolbox", "fr": "Boîte à outils" } },
+      { "id": "contact", "label": { "en": "What's next", "fr": "La suite" } }
+    ],
+    "journeyTitle": {
+      "en": "From the first internship to today",
+      "fr": "Du premier stage à aujourd'hui"
+    },
+    "storyHint": {
+      "en": "Scroll to move through the years",
+      "fr": "Faites défiler pour avancer dans le temps"
+    },
+    "fullLog": {
+      "en": "Show the full log",
+      "fr": "Voir le log complet"
+    },
+    "kindIntern": {
+      "en": "Internship",
+      "fr": "Stage"
+    },
+    "kindJob": {
+      "en": "Full-time",
+      "fr": "Temps plein"
+    },
+    "kindDiploma": {
+      "en": "Diploma",
+      "fr": "Diplôme"
+    },
+    "builtThere": {
+      "en": "Built there",
+      "fr": "Réalisé sur place"
     }
   },
   "about": {

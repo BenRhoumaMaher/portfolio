@@ -199,7 +199,9 @@
     $('.nav').classList.toggle('solid', y > 30);
     $('#toTop').classList.toggle('show', y > window.innerHeight * 0.8);
     const box = $('.timeline').getBoundingClientRect();
-    $('#lineFill').style.height = Math.max(0, Math.min(1, (window.innerHeight * 0.65 - box.top) / box.height)) * 100 + '%';
+    // The full log is folded by default, so the timeline has no height until it is opened.
+    if (box.height) $('#lineFill').style.height = Math.max(0, Math.min(1, (window.innerHeight * 0.65 - box.top) / box.height)) * 100 + '%';
+    story.update();
     let current = '';
     $$('main section').forEach((s) => { if (s.getBoundingClientRect().top < window.innerHeight * 0.4) current = s.id; });
     $$('#navLinks a').forEach((a) => a.classList.toggle('on', a.hash === '#' + current));
@@ -208,6 +210,7 @@
   // ---------- case studies, GitHub and command palette ----------
   const getLang = () => lang;
   const openStudy = window.Study(P, getLang, esc);
+  const story = window.Story(P, getLang, esc, openStudy);
   const renderActivity = window.GitHubActivity(P, getLang, esc);
 
   let toastTimer = 0;
@@ -246,7 +249,7 @@
   $('#cmd').onclick = openPalette;
 
   function render() {
-    renderText(); renderAbout(); renderJobs(); renderProjectFilters(); renderRail(); renderSkills(); renderEducation(); renderContact(); renderActivity(); reveal(); onScroll();
+    renderText(); renderAbout(); renderJobs(); story.render(); renderProjectFilters(); renderRail(); renderSkills(); renderEducation(); renderContact(); renderActivity(); reveal(); onScroll();
   }
 
   $$('.lang button').forEach((b) => (b.onclick = () => setLang(b.dataset.lang)));

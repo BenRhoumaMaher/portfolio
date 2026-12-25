@@ -8,6 +8,9 @@ window.Study = function (P, getLang, esc) {
   const ui = (k) => P.ui[k][getLang()];
   const t = (v) => v[getLang()];
 
+  // An optional titled list: not every project has these sections.
+  const list = (title, items) => (items ? `<h4>${esc(ui(title))}</h4><ul class="feat">${t(items).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '');
+
   function render() {
     const s = project.study, journey = s.journey;
     $('#stTitle').textContent = project.name;
@@ -15,6 +18,7 @@ window.Study = function (P, getLang, esc) {
       <div class="tools">${project.tags.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
       <h4>${esc(ui('built'))}</h4><ul class="feat">${t(s.features).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
       <h4>${esc(ui('how'))}</h4><p>${esc(t(s.how))}</p>
+      ${list('securityTitle', s.security)}${list('scenariosTitle', s.scenarios)}
       ${journey ? `<h4>${esc(ui('journey'))}: ${esc(t(journey.title))}</h4>
         <div class="journey"><canvas id="jCanvas" aria-hidden="true"></canvas>
           <ol>${journey.steps.map((x, i) => `<li><button type="button" data-step="${i}"><i>${i + 1}</i>${esc(x.node)}</button></li>`).join('')}</ol></div>
