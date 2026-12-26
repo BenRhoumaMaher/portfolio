@@ -1409,6 +1409,21 @@ window.PORTFOLIO = {
       "fr": "chez"
     }
   },
+  "openSource": {
+    "org": "symfony",
+    "label": {
+      "en": "Symfony contributor",
+      "fr": "Contributeur Symfony"
+    },
+    "latestLabel": {
+      "en": "Latest:",
+      "fr": "Dernière :"
+    },
+    "latest": {
+      "title": "[Validator] Fix the HTML pattern of `Regex` constraints ending with an escaped `$`",
+      "url": "https://github.com/symfony/symfony/pull/70261"
+    }
+  },
   "cv": {
     "en": "CV_Maher_Ben_Rhouma.pdf",
     "fr": "CV_Ben_Rhouma_Maher.pdf"

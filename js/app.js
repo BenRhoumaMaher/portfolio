@@ -212,6 +212,7 @@
   const openStudy = window.Study(P, getLang, esc);
   const story = window.Story(P, getLang, esc, openStudy);
   const renderActivity = window.GitHubActivity(P, getLang, esc);
+  const renderContribution = window.Contribution(P, getLang, esc);
 
   let toastTimer = 0;
   function toast(message) {
@@ -249,7 +250,7 @@
   $('#cmd').onclick = openPalette;
 
   function render() {
-    renderText(); renderAbout(); renderJobs(); story.render(); renderProjectFilters(); renderRail(); renderSkills(); renderEducation(); renderContact(); renderActivity(); reveal(); onScroll();
+    renderText(); renderAbout(); renderContribution(); renderJobs(); story.render(); renderProjectFilters(); renderRail(); renderSkills(); renderEducation(); renderContact(); renderActivity(); reveal(); onScroll();
   }
 
   $$('.lang button').forEach((b) => (b.onclick = () => setLang(b.dataset.lang)));
