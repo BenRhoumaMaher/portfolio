@@ -1419,6 +1419,13 @@ window.PORTFOLIO = {
       "en": "Latest:",
       "fr": "Dernière :"
     },
+    "codeLabel": {
+      "en": "View in code",
+      "fr": "Voir dans le code"
+    },
+    "codeLinks": {
+      "https://github.com/symfony/symfony/pull/70261": "https://github.com/symfony/symfony/blame/77b7a01d7944313344c98a3bbcc404695786dc8c/src/Symfony/Component/Validator/Constraints/Regex.php#L146-L147"
+    },
     "latest": {
       "title": "[Validator] Fix the HTML pattern of `Regex` constraints ending with an escaped `$`",
       "url": "https://github.com/symfony/symfony/pull/70261"

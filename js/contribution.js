@@ -2,7 +2,8 @@
 // The one saved in data.js stays on the page if it cannot be loaded.
 window.Contribution = function (P, getLang, esc) {
   const box = document.querySelector('#contribution');
-  const { label, latestLabel, org } = P.openSource;
+  const { label, latestLabel, codeLabel, codeLinks, org } = P.openSource;
+  const logo = window.LOGOS.find((l) => l.name === 'Symfony').path;
   const user = P.contact.github.replace(/\/+$/, '').split('/').pop();
   let latest = P.openSource.latest;
   const cache = {
@@ -10,10 +11,12 @@ window.Contribution = function (P, getLang, esc) {
     set(v) { try { sessionStorage.setItem('contribution', JSON.stringify(v)); } catch (e) {} },
   };
 
+  // A pull request without its own link in data.js opens on its changed files.
   function render() {
     const lang = getLang();
-    box.innerHTML = `<a href="${esc(latest.url)}" target="_blank" rel="noopener"><b>${esc(label[lang])}</b>
-      <small>${esc(latestLabel[lang])} ${esc(latest.title.replace(/`/g, ''))} ↗</small></a>`;
+    box.innerHTML = `<a href="${esc(latest.url)}" target="_blank" rel="noopener"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${logo}"/></svg>${esc(label[lang])}</b>
+      <small>${esc(latestLabel[lang])} ${esc(latest.title.replace(/`/g, ''))} ↗</small></a>
+      <a class="code" href="${esc(codeLinks[latest.url] || latest.url + '/files')}" target="_blank" rel="noopener">${esc(codeLabel[lang])} ↗</a>`;
   }
 
   const saved = cache.get();
